@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simpel Nieuws: onze crawler</title>
+<meta name="description" content="Wat het programma news-pipeline van Simpel Nieuws op nieuwssites doet, en hoe je het tegenhoudt. What the news-pipeline crawler of Simpel Nieuws does, and how to block it.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { --background: #ffffff; --text: #1a1a1a; --quiet: #5c5c5c; --line: #dddddd; --link: #0a58ca; }
+  @media (prefers-color-scheme: dark) {
+    :root { --background: #121212; --text: #f0f0f0; --quiet: #a8a8a8; --line: #333333; --link: #7ab0ff; }
+  }
+  body { margin: 0; background: var(--background); color: var(--text); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .page { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1, h2, h3 { line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 .5rem; }
+  h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
+  h3 { font-size: 1.125rem; margin: 2rem 0 .25rem; }
+  p, ul { margin: .5rem 0; }
+  ul { padding-left: 1.25rem; }
+  a { color: var(--link); overflow-wrap: anywhere; }
+  nav a { margin-right: 1.25rem; }
+  article { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 2.5rem; }
+  .date { color: var(--quiet); }
+  pre { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem 1rem; overflow-x: auto; font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Onze crawler: news-pipeline</h1>
+  <p>Het programma dat voor de app Simpel Nieuws nieuwssites bezoekt.<br>
+  <span lang="en">The program that visits news sites for the Simpel Nieuws app.</span></p>
+  <nav aria-label="Taal / Language">
+    <a href="#nl">Nederlands</a>
+    <a href="#en" lang="en" hreflang="en">English</a>
+    <a href="/">Simpel Nieuws</a>
+  </nav>
+</header>
+
+<main>
+<article id="nl">
+  <h2>Wat doet news-pipeline?</h2>
+  <p>Simpel Nieuws is een app met nieuws in eenvoudig Nederlands, voor mensen die de taal leren. Voor de app bezoekt ons programma news-pipeline een klein aantal Nederlandse nieuwssites. Zag je die naam in de logboeken van je website? Dan lees je hier wat het programma doet.</p>
+
+  <h3>Wat het leest</h3>
+  <ul>
+    <li>De lijst met nieuwe berichten, en daarna alleen de berichten die we uitkiezen voor een kort nieuwsbericht. Per site maken we hooguit vijf korte berichten per dag.</li>
+    <li>Alleen berichten die iedereen gratis kan lezen.</li>
+    <li>Eén pagina tegelijk, met minstens vijf seconden ertussen. Vraagt je robots.txt om een langere pauze, dan houden we die aan.</li>
+  </ul>
+
+  <h3>Wat we ermee doen</h3>
+  <ul>
+    <li>We gebruiken alleen de feiten. Een AI-model (Claude van Anthropic) noteert die, en schrijft daarna met die feiten een eigen bericht van twee tot vier zinnen.</li>
+    <li>Bij elk kort bericht staan de naam van je site en een link naar jullie bericht.</li>
+    <li>De tekst en de foto’s van je bericht bewaren we niet en laten we niet zien. De kop en de link staan in onze eigen database, zodat we een bericht niet twee keer gebruiken.</li>
+    <li>Open bronnen, zoals de Rijksoverheid en het CBS, zijn een uitzondering: daarvan gebruiken we ook de tekst, omdat hun licentie dat toestaat.</li>
+  </ul>
+
+  <h3>Liever geen bezoek?</h3>
+  <p>Het programma leest je robots.txt voordat het je site bekijkt, en opent geen pagina’s die daar gesloten zijn. Wil je het helemaal tegenhouden? Zet dan dit in je robots.txt:</p>
+  <pre>User-agent: news-pipeline
+Disallow: /</pre>
+  <p>Je kunt ook mailen naar <a href="mailto:support@simpelnieuws.app">support@simpelnieuws.app</a>. Dan halen we je site van onze lijst.</p>
+
+  <h3>Fout gezien, of een vraag?</h3>
+  <p>Klopt er iets niet in een bericht over jullie nieuws? Mail dan naar <a href="mailto:support@simpelnieuws.app">support@simpelnieuws.app</a>, dan verbeteren we het zo snel mogelijk. Simpel Nieuws wordt gemaakt door Maksym Stopkin, in Nederland.</p>
+</article>
+
+<article id="en" lang="en">
+  <h2>What does news-pipeline do?</h2>
+  <p>Simpel Nieuws is an app with news in simple Dutch, for people who are learning the language. For the app, our program news-pipeline visits a small number of Dutch news sites. Did you see that name in the logs of your website? This page explains what the program does.</p>
+
+  <h3>What it reads</h3>
+  <ul>
+    <li>The list of new reports, and then only the reports we pick for a short news item. We make at most five short items a day per site.</li>
+    <li>Only reports that everyone can read for free.</li>
+    <li>One page at a time, with at least five seconds in between. If your robots.txt asks for a longer pause, we keep to that.</li>
+  </ul>
+
+  <h3>What we do with it</h3>
+  <ul>
+    <li>We use only the facts. An AI model (Claude, by Anthropic) notes them, and then writes our own item of two to four sentences from those facts.</li>
+    <li>Every short item names your site and links to your report.</li>
+    <li>We don’t keep or show the text and photos of your report. The headline and the link are in our own database, so that we don’t use a report twice.</li>
+    <li>Open sources, such as the Dutch government and Statistics Netherlands (CBS), are an exception: we use their text too, because their licence allows it.</li>
+  </ul>
+
+  <h3>Rather not be visited?</h3>
+  <p>The program reads your robots.txt before it looks at your site, and doesn’t open pages that are closed there. To block it completely, put this in your robots.txt:</p>
+  <pre>User-agent: news-pipeline
+Disallow: /</pre>
+  <p>You can also email <a href="mailto:support@simpelnieuws.app">support@simpelnieuws.app</a>. Then we take your site off our list.</p>
+
+  <h3>Seen a mistake, or have a question?</h3>
+  <p>Is something wrong in an item about your news? Email <a href="mailto:support@simpelnieuws.app">support@simpelnieuws.app</a>, and we will correct it as soon as possible. Simpel Nieuws is made by Maksym Stopkin, in the Netherlands.</p>
+</article>
+</main>
+
+</div>
+</body>
+</html>
